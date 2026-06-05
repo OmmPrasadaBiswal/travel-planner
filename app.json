@@ -1,0 +1,106 @@
+{
+  "name": "WanderMind",
+  "version": "1.0.0",
+  "description": "AI-powered Travel Planner Agent that generates personalized day-by-day itineraries, budget breakdowns, accommodation suggestions, and travel tips using IBM watsonx.ai and IBM Granite model.",
+  "tagline": "Plan Smarter. Travel Better. Powered by IBM Granite AI.",
+  "problem_statement": {
+    "id": "PS-05",
+    "title": "Travel Planner Agent",
+    "program": "AICTE IBM SkillsBuild Internship 2026"
+  },
+  "author": {
+    "program": "AICTE IBM SkillsBuild 2026",
+    "role": "Intern",
+    "domain": "Artificial Intelligence"
+  },
+  "tech_stack": {
+    "ai_platform": "IBM watsonx.ai",
+    "model": "ibm/granite-3-8b-instruct",
+    "backend_language": "Python 3",
+    "backend_framework": "Flask",
+    "frontend": "HTML5 / CSS3 / Vanilla JavaScript",
+    "api": "IBM watsonx.ai Text Generation API (v1)"
+  },
+  "dependencies": [
+    "flask",
+    "flask-cors",
+    "requests"
+  ],
+  "entry_points": {
+    "backend": "app.py",
+    "frontend": "index.html"
+  },
+  "api_endpoints": {
+    "health_check": {
+      "method": "GET",
+      "path": "/api/health",
+      "description": "Check if WanderMind backend is running"
+    },
+    "plan_trip": {
+      "method": "POST",
+      "path": "/api/plan",
+      "description": "Generate AI travel itinerary using IBM Granite",
+      "request_body": {
+        "api_key": "IBM Cloud API Key (string)",
+        "project_id": "watsonx.ai Project ID (string)",
+        "region": "IBM Cloud region, default: us-south (string)",
+        "model": "Granite model ID, default: ibm/granite-3-8b-instruct (string)",
+        "messages": "Conversation history array with role and content"
+      },
+      "response": {
+        "reply": "AI-generated travel plan text (string)"
+      }
+    }
+  },
+  "ibm_services": {
+    "watsonx_ai": {
+      "endpoint": "https://{region}.ml.cloud.ibm.com/ml/v1/text/generation",
+      "version": "2023-05-29",
+      "model_id": "ibm/granite-3-8b-instruct",
+      "decoding_method": "greedy",
+      "max_new_tokens": 2000,
+      "repetition_penalty": 1.1
+    },
+    "iam_token_url": "https://iam.cloud.ibm.com/identity/token"
+  },
+  "features": [
+    "AI-Powered day-by-day travel itinerary generation",
+    "Budget breakdown in INR (flights, hotels, food, activities)",
+    "Accommodation suggestions based on budget",
+    "Local food and restaurant recommendations",
+    "Transportation guide (how to reach and move around)",
+    "Multi-turn conversation support for follow-up questions",
+    "Recent trip history panel",
+    "Animated starfield dark UI design"
+  ],
+  "how_to_run": {
+    "step_1": "pip install flask flask-cors requests",
+    "step_2": "python app.py",
+    "step_3": "Open http://localhost:5000 in browser",
+    "step_4": "Enter IBM Cloud API Key and watsonx.ai Project ID in the UI",
+    "step_5": "Describe your trip and click Generate My Travel Plan"
+  },
+  "sample_prompts": [
+    "Plan a 5-day trip to Goa for 2 people with ₹30,000 budget",
+    "7 days in Japan, budget ₹1.5L, love food and culture",
+    "Family trip to Rajasthan 5 days, 4 people, moderate budget",
+    "Solo backpacking Europe 15 days, budget traveler",
+    "Weekend trip to Manali from Delhi"
+  ],
+  "architecture": {
+    "flow": [
+      "User enters trip details in the browser (Frontend)",
+      "Frontend sends POST /api/plan to Flask backend",
+      "Backend fetches IBM IAM Bearer token using API Key",
+      "Backend calls IBM watsonx.ai Text Generation API with Granite model",
+      "IBM Granite generates the travel itinerary",
+      "Backend returns the plan as JSON to the frontend",
+      "Frontend displays the formatted travel plan to the user"
+    ],
+    "why_flask_backend": "Flask backend solves CORS restrictions since browsers cannot directly call IBM IAM. It also handles secure token caching and server-side API calls."
+  },
+  "port": 5000,
+  "debug": true,
+  "license": "Developed as part of AICTE IBM SkillsBuild 2026 Internship Program",
+  "powered_by": "IBM watsonx.ai · IBM Granite 3-8B Instruct Model"
+}
